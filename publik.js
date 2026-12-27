@@ -9,19 +9,19 @@ const TG={
  akt:()=>tag('akt',t('Actual data','Data aktual')),
  nil:()=>tag('nil',t('Researcher’s rating','Penilaian peneliti')),
  buat:()=>tag('buat',t('Made for this prototype','Dibuat untuk prototipe')),
- sim:()=>tag('sim',t('Simulated','Simulasi')),
+ sim:()=>tag('smu',t('Simulated','Simulasi')),
  tid:()=>tag('tid',t('Not available','Tidak tersedia'))};
 
 /* ---------- Beranda: siapa penggunanya, masalahnya, dan keputusan yang dibantu ---------- */
 /* Tombol mood di beranda mengikuti ketukan 5 kali pada kata ADIS di kaki halaman. Awalnya tersembunyi. */
-const intro=()=>`<section class="ask pbl ${askOn()?'':'solo'}"><div><h2 class="pj">${t('Can’t decide what to watch?','Bingung mau nonton apa?')}</h2>
- <p style="margin-top:calc(10*var(--u))">${t('ADIS is for streaming viewers who spend too long choosing. Pick how you feel and get five titles, each with its reason.','ADIS dibuat untuk penonton streaming yang kelamaan memilih. Pilih perasaanmu, lalu dapatkan lima judul beserta alasannya.')}</p>
- <p class="kp1"><b>${t('The decision it helps with:','Keputusan yang dibantu:')}</b> ${t('which one title should I watch now, given my mood?','satu judul mana yang paling pas saya tonton sekarang, sesuai mood saya?')}</p>
- <p class="sm dim">${t('Final project prototype. VELO is a fictional platform.','Prototipe tugas akhir. VELO adalah platform fiktif.')} <a href="#bukti">${t('See the data behind it','Lihat data dan buktinya')}</a></p></div>
- <div>${askOn()?MOODS.map(m=>`<button data-act="quick" data-id="${m.id}"><span>${m.q}</span>${m.n}</button>`).join(''):`<a class="btn go" href="#adis">${t('Find a film by mood','Cari film dari mood')} <span aria-hidden="true">→</span></a>`}</div></section>`;
+const intro=()=>`<section class="ask pbl ${askOn()?'':'solo'}"><div><h2>${t('Can’t decide what to watch?','Bingung mau nonton apa?')}</h2>
+ <p>${t('ADIS helps streaming viewers decide on the one title that suits their mood right now.','ADIS membantu penonton streaming memutuskan satu judul yang paling pas ditonton sekarang, sesuai mood.')}</p>
+ <p class="sm dim">${t('Five titles, each with its reason.','Lima judul, masing-masing dengan alasannya.')} <a href="#bukti">${t('See the data','Lihat datanya')}</a></p></div>
+ <div>${askOn()?MOODS.map(m=>`<button data-act="quick" data-id="${m.id}"><span>${m.q}</span>${m.n}</button>`).join(''):`<a class="btn go" href="#adis">${t('Find a film by mood','Cari film dari mood')}</a>`}</div></section>`;
+/* Kotaknya berada di bawah banner, tepat di atas baris film pertama */
 {const home0=P.home;P.home=()=>{let h=home0();if(S.test)return h;
  h=h.replace(/<section class="ask">[\s\S]*?<\/section>/,'');
- return h.replace('<section class="hero"',`<div class="wrap">${intro()}</div><section class="hero"`)}}
+ return h.replace('<section class="sec">',intro()+'<section class="sec">')}}
 
 /* ---------- Data dan bukti ---------- */
 const parts=(f,T)=>E(f).map((x,k)=>({x,r:T.t[k],g:gap(x,T.t[k]),n:fine(x,T.t[k])}));
@@ -75,12 +75,15 @@ document.addEventListener('input',e=>{if(e.target.id==='bkq'){BK.q=e.target.valu
 document.addEventListener('change',e=>{const x=e.target;if(x.id==='bkm'){BK.mood=x.value;bkOut()}else if(x.id==='bkk'){BK.kind=x.value;bkOut()}});
 document.addEventListener('toggle',e=>{const i=e.target.dataset?.bk;if(i){if(e.target.open)BK.open=i;else if(BK.open===i)BK.open=null}},true);
 
-/* Halaman judul: tautan ke baris buktinya */
-{const d0=detail;detail=f=>{const h=d0(f);if(S.test)return h;const k=h.lastIndexOf('</div>');
- return h.slice(0,k)+`<section class="pane gap"><h2>${t('Data behind this title','Data di balik judul ini')}</h2><p>${t('See the four scores, the reasons, the sources and the calculation.','Lihat empat skornya, alasannya, sumbernya, dan hitungannya.')}</p>${few(f)?`<p class="sm">${tag('few',t('Small sample','Sampel kecil'))} ${t('Only','Baru')} ${int(info(f).v)} ${t('IMDb votes.','suara di IMDb.')}</p>`:''}<div><button class="btn" data-act="bkGo" data-id="${f.i}">${t('Open the evidence','Buka buktinya')}</button></div></section>`+h.slice(k)}}
+/* Halaman judul: tautan ke baris buktinya, diletakkan sebelum baris "Judul serupa" */
+{const d0=detail;detail=f=>{const h=d0(f);if(S.test)return h;const box=`<section class="pane bkd"><div><h2>${t('Data behind this title','Data di balik judul ini')}</h2><p class="dim">${t('The four scores, their reasons, the evidence and the calculation.','Empat skor, alasannya, bukti, dan hitungannya.')}${few(f)?` ${tag('few',t('Small sample','Sampel kecil'))} ${int(info(f).v)} ${t('IMDb votes.','suara di IMDb.')}`:''}</p></div><button class="btn" data-act="bkGo" data-id="${f.i}">${t('Open the evidence','Buka buktinya')}</button></section>`,k=h.lastIndexOf('<section class="sec">');
+ const j=k>0?k:h.lastIndexOf('</div>');return h.slice(0,j)+box+h.slice(j)}}
+/* Label tiap variabel mengikuti hitungan Mood Match: "cocok sekali" hanya di titik paling pas */
+function aspFix(){const L=$$('.asp>div');if(L.length!==4||!/^#(title|film)-/.test(location.hash))return;const f=film(location.hash.replace(/^#\w+?-/,'')),M=MID();if(!f||!M)return;const T=target(M,chips());
+ aspects(f,T).forEach((a,i)=>{const r=T.t[a.k],w=L[i].querySelector('span.sm');if(!w)return;if(free(r)){w.textContent=t('any value fits','semua nilai cocok');L[i].querySelectorAll('.me').forEach(x=>x.classList.remove('me'))}else if(a.d===0&&fine(a.x,r)>0)w.textContent=t('good match','cocok')})}
 
 /* Menu dan kaki halaman */
 {const dr0=draw,me=['bukti','Data','Data','A'];draw=()=>{const i=NAV.indexOf(me);if(S.test){if(i>=0)NAV.splice(i,1);if(location.hash==='#bukti')history.replaceState(null,'','#home')}else if(i<0)NAV.push(me);
  dr0();if(!S.test){const p=[...$$('#foot p')].find(x=>/IMDb/.test(x.textContent));if(p)p.innerHTML=`${t('Film ratings come from IMDb. The date of each number is on the','Rating film bersumber dari IMDb. Tanggal tiap angkanya ada di halaman')} <a href="#bukti" style="color:#fff">${t('Data page','Data')}</a>.`}
- if(location.hash==='#bukti')bkOut()}}
+ if(location.hash==='#bukti')bkOut();if(!S.test)aspFix()}}
 route();

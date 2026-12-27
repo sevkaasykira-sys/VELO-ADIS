@@ -1,7 +1,9 @@
 /* Tampilan tambahan untuk versi publik */
-.pbl{margin-top:calc(18*var(--u));margin-bottom:calc(18*var(--u))}.pbl .pj{font-size:clamp(1.625rem,3.4vw,2.25rem);line-height:1.12}.pbl .kp1{margin:calc(10*var(--u)) 0}.pbl .kp1 b{color:var(--gold)}
-@media(min-width:980px){.pbl.ask{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.pbl.ask>div:last-child{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.tg{display:inline-block;font-size:.8125rem;font-weight:600;line-height:1.3;padding:calc(3*var(--u)) calc(9*var(--u));border-radius:calc(6*var(--u));background:var(--card2);color:var(--ink);white-space:nowrap;vertical-align:middle}.tg.akt{background:#1f3d2a;color:#a5e0b4}.tg.nil{background:#383325;color:var(--gold)}.tg.buat{background:#26364a;color:#a9cdf2}.tg.sim,.tg.few{background:#4a2a24;color:#ffb7a5}
+.pbl p{margin-top:calc(8*var(--u));max-width:62ch}.pbl .sm{margin-top:calc(8*var(--u))}
+@media(min-width:980px){.pbl.ask>div:last-child{grid-template-columns:repeat(3,minmax(0,1fr))}.pbl.ask{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
+@media(min-width:1180px){.pbl.ask{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.pbl.ask>div:last-child{grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(8*var(--u))}.pbl.ask button{font-size:.875rem;padding-left:calc(3*var(--u));padding-right:calc(3*var(--u))}}
+@media(max-width:860px){#nav{gap:calc(5*var(--u))}#nav a{font-size:clamp(0.75rem,3.25vw,0.9375rem)}}
+.tg{display:inline-block;font-size:.8125rem;font-weight:600;line-height:1.3;padding:calc(3*var(--u)) calc(9*var(--u));border-radius:calc(6*var(--u));background:var(--card2);color:var(--ink);white-space:nowrap;vertical-align:middle}.tg.akt{background:#1f3d2a;color:#a5e0b4}.tg.nil{background:#383325;color:var(--gold)}.tg.buat{background:#26364a;color:#a9cdf2}.tg.smu,.tg.few{background:#4a2a24;color:#ffb7a5}
 .srcs{margin-top:calc(12*var(--u))}.srcs>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:calc(4*var(--u)) calc(12*var(--u));align-items:start;padding:calc(13*var(--u)) 0;border-top:1px solid var(--line)}.srcs>div:first-child{border-top:0}.srcs>div>span{display:flex;flex-wrap:wrap;gap:calc(5*var(--u));justify-content:flex-end;max-width:calc(190*var(--u))}.srcs p{grid-column:1/-1;font-size:.9375rem;max-width:74ch}
 @media(min-width:900px){.srcs>div{grid-template-columns:minmax(0,1.1fr) calc(210*var(--u)) minmax(0,1.7fr)}.srcs>div>span{justify-content:flex-start}.srcs p{grid-column:auto}}
 .hm{display:grid;grid-template-columns:minmax(calc(84*var(--u)),1.5fr) repeat(5,minmax(0,1fr)) minmax(calc(34*var(--u)),.7fr);gap:calc(5*var(--u));align-items:center;margin-top:calc(14*var(--u));max-width:calc(760*var(--u))}.hh{text-align:center;font-size:.875rem;color:var(--dim)}.hv{font-size:.875rem;font-weight:600;line-height:1.25}
@@ -9,5 +11,11 @@
 .bk summary>span:first-child{overflow-wrap:anywhere}.bs{white-space:nowrap}.bs b{font-size:1.375rem;color:var(--gold);font-variant-numeric:tabular-nums}.bk{scroll-margin-top:calc(130*var(--u))}#bkS{scroll-margin-top:calc(120*var(--u))}
 .bb{padding:calc(4*var(--u)) 0 calc(26*var(--u));display:grid;gap:calc(10*var(--u));max-width:calc(820*var(--u))}.bb h3{margin-top:calc(12*var(--u))}.bb p{overflow-wrap:anywhere}.rm{background:var(--card);border-radius:calc(10*var(--u));padding:calc(12*var(--u)) calc(14*var(--u))}.rm b{color:var(--gold)}
 dl.wy{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(12*var(--u));margin:0}.wy dt b{color:var(--gold)}.wy dd{margin-top:calc(2*var(--u))}
-.pbl.solo{grid-template-columns:minmax(0,1fr)}.pbl.solo>div:last-child{display:flex}.pbl.solo p{max-width:74ch}
-@media(min-width:980px){.pbl.solo{grid-template-columns:minmax(0,1fr) auto}}
+.pbl.solo>div:last-child{display:flex}.pbl.solo .btn{min-height:calc(50*var(--u));padding-left:calc(24*var(--u));padding-right:calc(24*var(--u))}
+@media(min-width:760px){.pbl.solo{grid-template-columns:minmax(0,1fr) auto!important;align-items:center}}
+@media(max-width:759px){.pbl.solo .btn{width:100%}}
+/* Tinggi banner di laptop disesuaikan supaya kotak di bawahnya sedikit terlihat */
+@media(min-width:1180px) and (max-height:900px){.hslide .hbg{height:clamp(calc(440*var(--u)),calc(100vh - 158*var(--u)),calc(700*var(--u)))}}
+/* Rentang target digambar sebagai satu bingkai, bukan kotak satu-satu */
+.tr .me:has(+.me)::after{right:calc(-6*var(--u));border-right:0;border-top-right-radius:0;border-bottom-right-radius:0}.tr .me+.me::after{left:0;border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.bkd{display:grid;gap:calc(16*var(--u));align-items:center}.bkd p{margin-top:calc(6*var(--u))}@media(min-width:760px){.bkd{grid-template-columns:minmax(0,1fr) auto}}
