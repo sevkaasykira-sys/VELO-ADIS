@@ -1,0 +1,17 @@
+# Kunci dan pengaturan rahasia
+.env
+.env.*
+!.env.example
+
+# Pustaka dan berkas sementara
+node_modules/
+__pycache__/
+*.log
+.DS_Store
+Thumbs.db
+
+# Data peserta dan cadangan penelitian: jangan pernah diunggah
+*cadangan*.json
+*backup*.json
+*peserta*
+sesi/
