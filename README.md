@@ -18,6 +18,7 @@ Dibuat oleh Sevka Asykira Wujha untuk Tugas Akhir mata kuliah Product Developmen
 | 180 skor (45 judul x 4 variabel), alasan, dan buktinya | Penilaian peneliti | Satu penilai, di `data-skor.js` |
 | Mood Match | Dihitung | Rumus tetap di `core.js` |
 | Sinopsis dan ilustrasi | Dibuat untuk prototipe | Dibantu AI |
+| Poster, foto film, dan trailer | Karya pihak lain | Milik pemegang hak masing-masing, dipakai untuk tugas kuliah |
 | Platform VELO dan pemutaran film | Simulasi | Tidak ada film yang diputar |
 | Contoh grafik SIM01 sampai SIM10 di mode peneliti | Simulasi | Dibuat oleh program, bukan hasil penelitian |
 
@@ -49,6 +50,7 @@ Web statis (HTML, CSS, JavaScript) tanpa server, tanpa kunci API, dan tanpa pust
 | `app.js` | Halaman, rekam suara, navigasi |
 | `publik.js` | Pengantar, halaman Data, dan penanda sumber |
 | `research.js` | Mode peneliti untuk menilai film dan uji pengguna |
+| `gambar.js` | Poster 45 judul dan foto beranda |
 | `art.js`, `posters.js`, `compat.js` | Ilustrasi, daftar gambar, dukungan browser lama |
 
 ## Menjalankan
@@ -65,8 +67,8 @@ Lalu buka `http://localhost:8000` di Chrome.
 
 - Tidak ada data peserta di repositori ini. Pilihan pengunjung hanya tersimpan di browsernya sendiri.
 - Rekam suara memakai layanan bawaan browser. Suaranya bisa diproses oleh pembuat browser.
-- Poster resmi tidak disertakan. Trailer, kalau ada, diputar lewat YouTube.
-- Judul dan merek adalah milik pemegang haknya masing-masing.
+- Poster dan foto film dipakai untuk tugas kuliah dan tidak dijual. Trailer diputar lewat YouTube.
+- Poster, foto, judul, dan merek adalah milik pemegang haknya masing-masing.
 
 ## Keterbatasan
 
