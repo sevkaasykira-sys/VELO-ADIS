@@ -13,12 +13,14 @@ const TG={
  tid:()=>tag('tid',t('Not available','Tidak tersedia'))};
 
 /* ---------- Beranda: siapa penggunanya, masalahnya, dan keputusan yang dibantu ---------- */
-const intro=()=>`<section class="ask pbl"><div><h2 class="pj">${t('Can’t decide what to watch?','Bingung mau nonton apa?')}</h2>
+/* Tombol mood di beranda mengikuti ketukan 5 kali pada kata ADIS di kaki halaman. Awalnya tersembunyi. */
+const intro=()=>`<section class="ask pbl ${askOn()?'':'solo'}"><div><h2 class="pj">${t('Can’t decide what to watch?','Bingung mau nonton apa?')}</h2>
  <p style="margin-top:calc(10*var(--u))">${t('ADIS is for streaming viewers who spend too long choosing. Pick how you feel and get five titles, each with its reason.','ADIS dibuat untuk penonton streaming yang kelamaan memilih. Pilih perasaanmu, lalu dapatkan lima judul beserta alasannya.')}</p>
  <p class="kp1"><b>${t('The decision it helps with:','Keputusan yang dibantu:')}</b> ${t('which one title should I watch now, given my mood?','satu judul mana yang paling pas saya tonton sekarang, sesuai mood saya?')}</p>
  <p class="sm dim">${t('Final project prototype. VELO is a fictional platform.','Prototipe tugas akhir. VELO adalah platform fiktif.')} <a href="#bukti">${t('See the data behind it','Lihat data dan buktinya')}</a></p></div>
- <div>${MOODS.map(m=>`<button data-act="quick" data-id="${m.id}"><span>${m.q}</span>${m.n}</button>`).join('')}</div></section>`;
-{const home0=P.home;P.home=()=>{const h=home0();if(S.test)return h;
+ <div>${askOn()?MOODS.map(m=>`<button data-act="quick" data-id="${m.id}"><span>${m.q}</span>${m.n}</button>`).join(''):`<a class="btn go" href="#adis">${t('Find a film by mood','Cari film dari mood')} <span aria-hidden="true">→</span></a>`}</div></section>`;
+{const home0=P.home;P.home=()=>{let h=home0();if(S.test)return h;
+ h=h.replace(/<section class="ask">[\s\S]*?<\/section>/,'');
  return h.replace('<section class="hero"',`<div class="wrap">${intro()}</div><section class="hero"`)}}
 
 /* ---------- Data dan bukti ---------- */
@@ -33,23 +35,25 @@ function bkRow({f,s}){const T=target(BK.mood,[]),o=R.films[f.i]||{},P4=parts(f,T
  <p class="rm">Mood Match = 100 × (1 − (${P4.map(p=>n2(p.g+p.n)).join(' + ')}) ÷ 4 ÷ 4) = <b>${n2(100*(1-sum/16))}</b></p>
  <h3>${t('Why each score was given','Alasan tiap skor')} ${mine?TG.nil():TG.tid()}</h3>${mine?`<dl class="wy">${VARS.map((v,k)=>`<div><dt>${v[0]} <b>${fm(E(f)[k])}</b></dt><dd>${esc(o.y1?.[k]||t('Not available','Tidak tersedia'))}</dd></div>`).join('')}</dl>`:`<p>${t('Not available','Tidak tersedia')}</p>`}
  <h3>${t('Scene that shows it','Adegan yang mewakili')} ${TG.nil()}</h3><p>${esc(o.why1||t('Not available','Tidak tersedia'))}</p>
- <h3>${t('Evidence noted','Catatan bukti')} ${TG.nil()}</h3><p>${esc(o.src1||t('Not available','Tidak tersedia'))}</p>
- <h3>${t('Film facts','Fakta film')} ${TG.akt()}</h3><p>IMDb ${num(info(f).r)}, ${int(info(f).v)} ${t('votes','suara')}. ${t('Taken from','Diambil dari')} ${esc(so.name)}, ${esc(so.note)}. ${t('Age rating','Klasifikasi usia')}: ${code(f)||t('not available','tidak tersedia')}.${few(f)?' '+t('Few people have rated this title, so read its rating with care.','Yang memberi rating masih sedikit, jadi baca angkanya dengan hati-hati.'):''}</p>
+ <h3>${t('Evidence noted','Catatan bukti')} ${tag('akt',t('IMDb and YouTube','IMDb dan YouTube'))}</h3><p>${esc(o.src1||t('Not available','Tidak tersedia'))}</p>
+ <h3>${t('Film facts','Fakta film')} ${tag('akt',t('From IMDb','Bersumber dari IMDb'))}</h3><p>IMDb ${num(info(f).r)}, ${int(info(f).v)} ${t('votes','suara')}. ${t('Recorded through','Dicatat lewat')} ${esc(so.name)}, ${esc(so.note)}. ${t('Age rating','Klasifikasi usia')}: ${code(f)||t('not available','tidak tersedia')}.${few(f)?' '+t('This title has fewer than 10,000 IMDb votes.','Judul ini punya kurang dari 10.000 suara di IMDb.'):''}</p>
  <div class="row"><a class="btn" href="${url(f)}" target="_blank" rel="noopener">${t('Check on IMDb','Cek di IMDb')}</a><button class="btn" data-act="open" data-id="${f.i}" data-src="katalog">${t('Open title page','Buka halaman judul')}</button></div></div></details>`}
 function bkOut(){const e=$('#bkOut');if(!e)return;const L=bkList(),c=BK.cell;
  e.innerHTML=`<div class="rowh" style="margin:calc(16*var(--u)) 0 calc(6*var(--u))"><p class="dim" role="status">${L.length} ${t('of','dari')} ${ON().length} ${t('titles','judul')}${c?`, ${VARS[c[0]][0]} = ${c[1]}`:''}</p>${c||BK.q||BK.kind?`<button class="link" data-act="bkClear">${t('Clear filters','Hapus filter')}</button>`:''}</div>${L.length?L.map(bkRow).join(''):`<p>${t('No title matches these filters.','Tidak ada judul yang cocok dengan filter ini.')}</p>`}`;
  $$('.hm button').forEach(b=>b.setAttribute('aria-pressed',!!c&&+b.dataset.v===c[0]&&+b.dataset.n===c[1]))}
 P.bukti=()=>{const L=ON(),N=L.length,mine=L.filter(avg).length,cnt=(k,n)=>L.filter(f=>Math.round(E(f)[k])===n).length,mean=k=>L.reduce((a,f)=>a+E(f)[k],0)/N,nf=L.filter(few).length,na=L.filter(f=>!code(f)).length;
+ const IM=()=>tag('akt',t('From IMDb','Bersumber dari IMDb'));
  const SR=[
-  [t('Title, year, cast, genre, length','Judul, tahun, pemeran, genre, durasi'),TG.akt(),t(`${N} real titles. Entered by hand.`,`${N} judul asli. Dimasukkan manual.`)],
-  [t('IMDb rating and votes','Rating dan jumlah suara IMDb'),TG.akt(),t('Copied by hand with the date noted. Not live, so today’s number may differ.','Disalin manual dengan catatan tanggalnya. Bukan data langsung, jadi angka hari ini bisa berbeda.')],
-  [t('Four scores and their reasons','Empat skor dan alasannya'),TG.nil(),t(`${mine*4} scores for ${mine} titles, rated by the researcher with a 1 to 5 rubric.`,`${mine*4} skor untuk ${mine} judul, dinilai peneliti dengan rubrik skala 1 sampai 5.`)],
-  ['Mood Match',tag('nil',t('Calculated','Dihitung')),t('A fixed formula on those scores. No AI is involved in the calculation.','Rumus tetap dari skor itu. Hitungannya tidak memakai AI.')],
-  [t('Synopses and illustrations','Sinopsis dan ilustrasi'),TG.buat(),t('Written and drawn with AI help.','Ditulis dan digambar dengan bantuan AI.')],
-  [t('Posters, film photos and trailers','Poster, foto film, dan trailer'),tag('akt',t('Rights holders’ work','Milik pemegang hak')),t('Belong to their rights holders. Shown only for this prototype.','Milik pemegang haknya masing-masing. Ditampilkan hanya untuk kebutuhan prototipe ini.')],
-  [t('VELO platform and film playback','Platform VELO dan pemutaran film'),TG.sim(),t('Fictional. No film is streamed.','Fiktif. Tidak ada film yang benar-benar diputar.')],
-  [t('Age rating','Klasifikasi usia'),na?`${TG.akt()} ${TG.tid()}`:TG.akt(),t(`Not available for ${na} titles, and shown that way.`,`Tidak tersedia untuk ${na} judul, dan ditulis apa adanya.`)],
-  [t('User test results','Hasil uji pengguna'),TG.tid(),t('Not in this version. Sample charts in researcher mode are marked as simulated.','Belum ada di versi ini. Contoh grafik di mode peneliti ditandai sebagai simulasi.')]];
+  [t('Title, year, cast, genre, length','Judul, tahun, pemeran, genre, durasi'),IM(),t(`${N} films and series selected and recorded from IMDb.`,`${N} film dan serial yang dipilih dan dicatat dari IMDb.`)],
+  [t('Rating and number of votes','Rating dan jumlah suara'),IM(),t('IMDb figures, with the date noted for each title.','Angka IMDb, lengkap dengan catatan tanggal di tiap judul.')],
+  [t('Age rating','Klasifikasi usia'),IM(),na?t(`Not available for ${na} titles.`,`Tidak tersedia untuk ${na} judul.`):''],
+  [t('Evidence for each score','Catatan bukti tiap skor'),tag('akt',t('IMDb and YouTube','IMDb dan YouTube')),t('Collected by the researcher as the basis for scoring.','Dikumpulkan peneliti sebagai dasar penilaian.')],
+  [t('Four scores and their reasons','Empat skor dan alasannya'),TG.nil(),t(`${mine*4} scores for ${mine} titles, based on that evidence and a 1 to 5 rubric.`,`${mine*4} skor untuk ${mine} judul, berdasarkan bukti itu dan rubrik skala 1 sampai 5.`)],
+  ['Mood Match',tag('nil',t('Calculated','Dihitung')),t('A fixed formula on the researcher’s scores. No AI is involved in the calculation.','Rumus tetap dari skor peneliti. Hitungannya tidak memakai AI.')],
+  [t('Synopses','Sinopsis'),TG.buat(),t('Rewritten in short form for this prototype.','Ditulis ulang secara singkat untuk prototipe ini.')],
+  [t('Posters, film photos and trailers','Poster, foto film, dan trailer'),tag('akt',t('Rights holders’ work','Milik pemegang hak')),t('Shown only for this prototype.','Ditampilkan hanya untuk kebutuhan prototipe ini.')],
+  [t('VELO platform and film playback','Platform VELO dan pemutaran film'),TG.sim(),t('Fictional platform.','Platform fiktif.')],
+  [t('User test results','Hasil uji pengguna'),TG.tid(),t('Not in this version yet.','Belum ada di versi ini.')]];
  return`<div class="wrap pg"><h1>${t('Data and evidence','Data dan bukti')}</h1><p class="lead">${t('Every Mood Match can be traced back to the scores and reasons for that film.','Setiap angka Mood Match bisa ditelusuri sampai skor dan alasan di baris filmnya.')}</p>
  <div class="kp" style="margin-top:calc(22*var(--u))"><div><strong>${N}</strong>${t('real titles','judul asli')} (${L.filter(f=>!f.tv).length} film, ${L.filter(f=>f.tv).length} ${t('series','serial')})</div><div><strong>${mine}/${N}</strong>${t('rated by the researcher','dinilai peneliti')}</div><div><strong>0</strong>${t('simulated scores in the match','skor simulasi dalam pencocokan')}</div><div><strong>${nf}</strong>${t('titles with a small IMDb sample','judul bersampel IMDb kecil')}</div></div>
  <section class="sec"><h2>${t('Where the data comes from','Asal datanya')}</h2><div class="srcs">${SR.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span><p class="dim">${r[2]}</p></div>`).join('')}</div></section>

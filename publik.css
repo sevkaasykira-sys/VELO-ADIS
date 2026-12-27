@@ -9,3 +9,5 @@
 .bk summary>span:first-child{overflow-wrap:anywhere}.bs{white-space:nowrap}.bs b{font-size:1.375rem;color:var(--gold);font-variant-numeric:tabular-nums}.bk{scroll-margin-top:calc(130*var(--u))}#bkS{scroll-margin-top:calc(120*var(--u))}
 .bb{padding:calc(4*var(--u)) 0 calc(26*var(--u));display:grid;gap:calc(10*var(--u));max-width:calc(820*var(--u))}.bb h3{margin-top:calc(12*var(--u))}.bb p{overflow-wrap:anywhere}.rm{background:var(--card);border-radius:calc(10*var(--u));padding:calc(12*var(--u)) calc(14*var(--u))}.rm b{color:var(--gold)}
 dl.wy{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(12*var(--u));margin:0}.wy dt b{color:var(--gold)}.wy dd{margin-top:calc(2*var(--u))}
+.pbl.solo{grid-template-columns:minmax(0,1fr)}.pbl.solo>div:last-child{display:flex}.pbl.solo p{max-width:74ch}
+@media(min-width:980px){.pbl.solo{grid-template-columns:minmax(0,1fr) auto}}

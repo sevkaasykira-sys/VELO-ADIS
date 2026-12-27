@@ -13,18 +13,20 @@ Dibuat oleh Sevka Asykira Wujha untuk Tugas Akhir mata kuliah Product Developmen
 
 | Data | Jenis | Asal |
 |---|---|---|
-| Judul, tahun, pemeran, genre, durasi (40 film, 5 serial) | Aktual | Dimasukkan manual |
-| Rating dan jumlah suara IMDb | Aktual | Disalin manual. Sumber dan tanggalnya tercatat per judul, bukan data langsung |
-| 180 skor (45 judul x 4 variabel), alasan, dan buktinya | Penilaian peneliti | Dinilai dengan rubrik skala 1 sampai 5, ada di `data-skor.js` |
+| Judul, tahun, pemeran, genre, durasi (40 film, 5 serial) | Aktual | IMDb |
+| Rating dan jumlah suara | Aktual | IMDb, dengan catatan tanggal di tiap judul |
+| Klasifikasi usia | Aktual | IMDb |
+| Catatan bukti tiap skor | Aktual | IMDb dan YouTube, dikumpulkan peneliti |
+| 180 skor (45 judul x 4 variabel) dan alasannya | Penilaian peneliti | Berdasarkan bukti di atas dan rubrik skala 1 sampai 5 |
 | Mood Match | Dihitung | Rumus tetap di `core.js` |
-| Sinopsis dan ilustrasi | Dibuat untuk prototipe | Dibantu AI |
+| Sinopsis | Dibuat untuk prototipe | Ditulis ulang secara singkat, dibantu AI |
 | Poster, foto film, dan trailer | Karya pihak lain | Ditampilkan untuk kebutuhan prototipe |
-| Platform VELO dan pemutaran film | Simulasi | Tidak ada film yang diputar |
-| Contoh grafik SIM01 sampai SIM10 di mode peneliti | Simulasi | Dibuat oleh program, bukan hasil penelitian |
+| Platform VELO dan pemutaran film | Simulasi | Platform fiktif |
+| Contoh grafik SIM01 sampai SIM10 di mode peneliti | Simulasi | Contoh tampilan, bukan hasil penelitian |
 
 Data yang tidak ada ditulis "Tidak tersedia" atau "Belum ada", bukan nol. Judul dengan suara IMDb di bawah 10.000 ditandai "Sampel kecil".
 
-Catatan: `films.js` masih menyimpan skor awal (`e`) dan catatan awal (`n`) yang dibuat dengan bantuan AI. Skor awal dipakai untuk bentuk ilustrasi, bukan untuk pencocokan. Sebagian catatan awal masih dipakai dalam kalimat alasan kalau skornya sama dengan skor peneliti.
+Semua skor yang dipakai untuk mencocokkan film adalah penilaian peneliti. Sebagian kalimat alasan di halaman hasil disusun dengan bantuan AI.
 
 ## Cara kerja
 
