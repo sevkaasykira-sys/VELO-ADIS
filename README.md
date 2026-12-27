@@ -4,7 +4,7 @@ ADIS membantu penonton layanan streaming memilih tontonan dari mood. Pengguna me
 
 - **Pengguna sasaran:** penonton streaming yang lama memilih tontonan.
 - **Keputusan yang dibantu:** satu judul mana yang paling pas ditonton sekarang, sesuai mood?
-- **Aplikasi:** https://sevkaasykira-sys.github.io/velo-adis/
+- **Aplikasi:** https://sevkaasykira-sys.github.io/VELO-ADIS/
 - **Video demo:** [isi tautan video]
 
 Dibuat oleh Sevka Asykira Wujha untuk Tugas Akhir mata kuliah Product Development for Media Intelligence & OTT Media, Produksi Media, Vokasi Universitas Indonesia. VELO adalah platform fiktif.
