@@ -15,10 +15,10 @@ Dibuat oleh Sevka Asykira Wujha untuk Tugas Akhir mata kuliah Product Developmen
 |---|---|---|
 | Judul, tahun, pemeran, genre, durasi (40 film, 5 serial) | Aktual | Dimasukkan manual |
 | Rating dan jumlah suara IMDb | Aktual | Disalin manual. Sumber dan tanggalnya tercatat per judul, bukan data langsung |
-| 180 skor (45 judul x 4 variabel), alasan, dan buktinya | Penilaian peneliti | Satu penilai, di `data-skor.js` |
+| 180 skor (45 judul x 4 variabel), alasan, dan buktinya | Penilaian peneliti | Dinilai dengan rubrik skala 1 sampai 5, ada di `data-skor.js` |
 | Mood Match | Dihitung | Rumus tetap di `core.js` |
 | Sinopsis dan ilustrasi | Dibuat untuk prototipe | Dibantu AI |
-| Poster, foto film, dan trailer | Karya pihak lain | Milik pemegang hak masing-masing, dipakai untuk tugas kuliah |
+| Poster, foto film, dan trailer | Karya pihak lain | Ditampilkan untuk kebutuhan prototipe |
 | Platform VELO dan pemutaran film | Simulasi | Tidak ada film yang diputar |
 | Contoh grafik SIM01 sampai SIM10 di mode peneliti | Simulasi | Dibuat oleh program, bukan hasil penelitian |
 
@@ -63,16 +63,12 @@ python -m http.server 8000
 
 Lalu buka `http://localhost:8000` di Chrome.
 
-## Privasi dan hak cipta
+## Catatan
 
-- Tidak ada data peserta di repositori ini. Pilihan pengunjung hanya tersimpan di browsernya sendiri.
-- Rekam suara memakai layanan bawaan browser. Suaranya bisa diproses oleh pembuat browser.
-- Poster dan foto film dipakai untuk tugas kuliah dan tidak dijual. Trailer diputar lewat YouTube.
-- Poster, foto, judul, dan merek adalah milik pemegang haknya masing-masing.
+Semua isi di sini dibuat hanya untuk kebutuhan prototipe. Poster, foto, judul, dan merek adalah milik pemegang haknya masing-masing.
 
-## Keterbatasan
+## Keterbatasan dan pengembangan
 
-- Semua judul dinilai satu orang.
-- Kata di luar aturan kata kunci tidak terbaca.
-- Mood Match adalah skor buatan ADIS dan tidak menjamin pengguna akan suka filmnya.
-- Katalognya baru 45 judul.
+- Versi ini memuat 45 judul. Katalognya bisa ditambah di versi berikutnya.
+- Cerita pengguna dibaca lewat kata kunci. Daftar katanya bisa diperluas.
+- Mood Match membantu memilih tontonan, bukan jaminan pengguna akan suka filmnya.
