@@ -13,15 +13,17 @@ const TG={
  tid:()=>tag('tid',t('Not available','Tidak tersedia'))};
 
 /* ---------- Beranda: siapa penggunanya, masalahnya, dan keputusan yang dibantu ---------- */
-/* Tombol mood di beranda mengikuti ketukan 5 kali pada kata ADIS di kaki halaman. Awalnya tersembunyi. */
-const intro=()=>`<section class="ask pbl ${askOn()?'':'solo'}"><div><h2>${t('Can’t decide what to watch?','Bingung mau nonton apa?')}</h2>
- <p>${t('ADIS helps streaming viewers decide on the one title that suits their mood right now.','ADIS membantu penonton streaming memutuskan satu judul yang paling pas ditonton sekarang, sesuai mood.')}</p>
- <p class="sm dim">${t('Five titles, each with its reason.','Lima judul, masing-masing dengan alasannya.')} <a href="#bukti">${t('See the data','Lihat datanya')}</a></p></div>
- <div>${askOn()?MOODS.map(m=>`<button data-act="quick" data-id="${m.id}"><span>${m.q}</span>${m.n}</button>`).join(''):`<a class="btn go" href="#adis">${t('Find a film by mood','Cari film dari mood')}</a>`}</div></section>`;
-/* Kotaknya berada di bawah banner, tepat di atas baris film pertama */
+/* Kotak di bawah banner, tepat di atas baris Populer Sejak 2015. Emoji mana pun membuka halaman ADIS tanpa memilihkan mood.
+   Tampil sejak awal. Ketuk kata ADIS di kaki halaman 5 kali untuk menyembunyikan atau menampilkannya di browser ini. */
+const boxOn=()=>ls('kotak')!==false;
+const intro=()=>`<section class="ask pbl"><div><h2>${t('Can’t decide what to watch?','Bingung mau nonton apa?')}</h2>
+ <p>${t('ADIS recommends five titles that suit your mood, with the reason each one fits.','ADIS merekomendasikan lima judul yang sesuai dengan <span style="white-space:nowrap">mood-mu</span>, lengkap dengan alasan kenapa judul itu cocok.')}</p></div>
+ <div>${MOODS.map(m=>`<button data-act="toAdis" ><span aria-hidden="true">${m.q}</span>${m.n}</button>`).join('')}</div></section>`;
 {const home0=P.home;P.home=()=>{let h=home0();if(S.test)return h;
  h=h.replace(/<section class="ask">[\s\S]*?<\/section>/,'');
- return h.replace('<section class="sec">',intro()+'<section class="sec">')}}
+ return boxOn()?h.replace('<section class="sec">',intro()+'<section class="sec">'):h}}
+Object.assign(A,{toAdis(){S.mood=null;S.page=0;S.go=1;nav('adis')},
+ askTog(d){const v=d.v?d.v==='true':!boxOn();ls('kotak',v);save('config','home',{...R.config.home,ask:v});const y=scrollY;route();scrollTo(0,y);toast(v?t('The mood box is shown','Kotak mood di beranda ditampilkan'):t('The mood box is hidden','Kotak mood di beranda disembunyikan'))}});
 
 /* ---------- Data dan bukti ---------- */
 const parts=(f,T)=>E(f).map((x,k)=>({x,r:T.t[k],g:gap(x,T.t[k]),n:fine(x,T.t[k])}));
@@ -75,15 +77,39 @@ document.addEventListener('input',e=>{if(e.target.id==='bkq'){BK.q=e.target.valu
 document.addEventListener('change',e=>{const x=e.target;if(x.id==='bkm'){BK.mood=x.value;bkOut()}else if(x.id==='bkk'){BK.kind=x.value;bkOut()}});
 document.addEventListener('toggle',e=>{const i=e.target.dataset?.bk;if(i){if(e.target.open)BK.open=i;else if(BK.open===i)BK.open=null}},true);
 
-/* Halaman judul: tautan ke baris buktinya, diletakkan sebelum baris "Judul serupa" */
-{const d0=detail;detail=f=>{const h=d0(f);if(S.test)return h;const box=`<section class="pane bkd"><div><h2>${t('Data behind this title','Data di balik judul ini')}</h2><p class="dim">${t('The four scores, their reasons, the evidence and the calculation.','Empat skor, alasannya, bukti, dan hitungannya.')}${few(f)?` ${tag('few',t('Small sample','Sampel kecil'))} ${int(info(f).v)} ${t('IMDb votes.','suara di IMDb.')}`:''}</p></div><button class="btn" data-act="bkGo" data-id="${f.i}">${t('Open the evidence','Buka buktinya')}</button></section>`,k=h.lastIndexOf('<section class="sec">');
- const j=k>0?k:h.lastIndexOf('</div>');return h.slice(0,j)+box+h.slice(j)}}
 /* Label tiap variabel mengikuti hitungan Mood Match: "cocok sekali" hanya di titik paling pas */
 function aspFix(){const L=$$('.asp>div');if(L.length!==4||!/^#(title|film)-/.test(location.hash))return;const f=film(location.hash.replace(/^#\w+?-/,'')),M=MID();if(!f||!M)return;const T=target(M,chips());
  aspects(f,T).forEach((a,i)=>{const r=T.t[a.k],w=L[i].querySelector('span.sm');if(!w)return;if(free(r)){w.textContent=t('any value fits','semua nilai cocok');L[i].querySelectorAll('.me').forEach(x=>x.classList.remove('me'))}else if(a.d===0&&fine(a.x,r)>0)w.textContent=t('good match','cocok')})}
 
+/* Tombol Putar: film lengkapnya memang tidak ada di prototipe. Saat uji peserta, Putar tetap berarti "sudah memilih". */
+const noFull=f=>{const on=!!$('.tbox'),yt=trYT(f),web=canYT();dialog(`<h2>${t('Full film not available','Film lengkap tidak tersedia')}</h2><p>${t('VELO is a prototype, so the full version of','VELO adalah prototipe, jadi versi lengkap')} <b>${esc(f.t)}</b> ${t('can’t be played here. You can watch its trailer.','tidak bisa diputar di sini. Kamu tetap bisa menonton trailernya.')}</p><div class="row">${yt?(on?`<button class="btn go" data-act="toTrailer">${t('Watch the trailer','Tonton trailernya')}</button>`:web?`<button class="btn go" data-act="openTrailer" data-id="${f.i}">${t('Watch the trailer','Tonton trailernya')}</button>`:`<a class="btn go" href="https://www.youtube.com/watch?v=${yt}" target="_blank" rel="noopener" data-asli="1">${t('Watch the trailer','Tonton trailernya')}</a>`):''}<button class="btn" data-act="closeInfo">${t('Close','Tutup')}</button></div>`)};
+{const play0=A.play;Object.assign(A,{play:d=>S.test?play0(d):noFull(film(d.id)),toTrailer(){$('#info').close();scrollTo({top:0,behavior:calm()?'auto':'smooth'})},openTrailer(d){$('#info').close();A.open({id:d.id,src:cur==='results'?'adis':'katalog'})}})}
+document.addEventListener('click',e=>{const a=e.target.closest?.('a.btn.go[href*="youtube.com/watch"]');if(!a||S.test||a.dataset.asli)return;const v=a.href.split('v=')[1],f=ON().find(x=>trYT(x)===v);if(f){e.preventDefault();noFull(f)}},true);
+
+/* Trailer: menyala dengan suara kalau browser mengizinkan. Kalau suaranya ditahan, trailer tetap jalan tanpa suara dan muncul tombol Nyalakan suara.
+   Kalau YouTube menolak memutar sebuah trailer, tampilannya kembali ke poster buram. */
+const ytSay=(func,args=[])=>{try{$('.tbox iframe')?.contentWindow.postMessage(JSON.stringify({event:'command',func,args,id:1,channel:'widget'}),'*')}catch(e){}};
+function sndBtn(on){const b=$('#snd');if(!on){b?.remove();return}if(b||!$('.tbox iframe'))return;const r=$('.db>div');if(!r)return;r.classList.add('row');r.insertAdjacentHTML('beforeend',`<button class="btn" id="snd" data-act="sound">${t('Turn on sound','Nyalakan suara')}</button>`)}
+A.sound=()=>{ytSay('unMute');ytSay('setVolume',[100]);ytSay('playVideo');sndBtn(false)};
+function watchTr(){const i=$('.tbox iframe');if(!i||i.dataset.w)return;i.dataset.w=1;if(/[?&]mute=1/.test(i.src))sndBtn(true);
+ i.addEventListener('load',()=>{for(const m of[{event:'listening',id:1,channel:'widget'},{event:'command',func:'addEventListener',args:['onError'],id:1,channel:'widget'}])try{i.contentWindow.postMessage(JSON.stringify(m),'*')}catch(e){}
+  setTimeout(()=>{if(i.isConnected&&/[?&]mute=0/.test(i.src)&&(i.dataset.st==='-1'||i.dataset.st==='5')){ytSay('mute');ytSay('playVideo');sndBtn(true)}},3500)})}
+addEventListener('message',e=>{if(!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(x){return}const i=$('.tbox iframe');if(!d||!i)return;
+ const n=d.info;if(n&&typeof n==='object'){if(typeof n.playerState==='number')i.dataset.st=n.playerState;if(n.muted===false)sndBtn(false)}
+ if(d.event!=='onError')return;const b=$('.tbox'),f=film(location.hash.replace(/^#\w+?-/,''));if(!f)return;
+ b.outerHTML=`<div class="dh">${art(f.e||f.look,f.h,f.i,1100,420,motif(f))}${src(f)?`<img class="bk" src="${esc(src(f))}" alt="" data-h="1">`:''}</div>`;$('.db')?.classList.remove('on');sndBtn(false)});
+
+/* Halaman Cara kerja: penjelasan empat ciri film */
+const VDEF=[
+ ['How much effort viewers need to understand the story.','Seberapa besar usaha yang dibutuhkan penonton untuk memahami cerita.'],
+ ['How quickly events unfold, seen in the scene changes, pauses and momentum.','Seberapa cepat peristiwa berkembang, dilihat dari pergantian adegan, jeda, dan momentum.'],
+ ['How strong the threats, clashes and emotional pressure are in the story.','Seberapa kuat ancaman, pertentangan, dan tekanan emosional dalam cerita.'],
+ ['The overall feel of light and colour, from dark and bleak to bright and warm.','Kesan cahaya dan warna secara keseluruhan, dari gelap dan muram sampai cerah dan hangat.']];
+{const how0=P.how;P.how=()=>{let h=how0();VARS.forEach((v,k)=>{h=h.replace(`<dt>${v[0]}</dt><dd>${tt(v[1])}</dd>`,`<dt>${v[0]}</dt><dd>${tt(VDEF[k])}</dd>`)});return h}}
+
 /* Menu dan kaki halaman */
 {const dr0=draw,me=['bukti','Data','Data','A'];draw=()=>{const i=NAV.indexOf(me);if(S.test){if(i>=0)NAV.splice(i,1);if(location.hash==='#bukti')history.replaceState(null,'','#home')}else if(i<0)NAV.push(me);
  dr0();if(!S.test){const p=[...$$('#foot p')].find(x=>/IMDb/.test(x.textContent));if(p)p.innerHTML=`${t('Film ratings come from IMDb. The date of each number is on the','Rating film bersumber dari IMDb. Tanggal tiap angkanya ada di halaman')} <a href="#bukti" style="color:#fff">${t('Data page','Data')}</a>.`}
- if(location.hash==='#bukti')bkOut();if(!S.test)aspFix()}}
+ {const q=$('#foot [data-act=tapA]')?.parentElement;if(q&&!S.test)q.lastChild.textContent=t(' (Adaptive Discovery System) recommends films and series that suit how you feel. Just pick a mood and find five titles, each with the reason it fits.',' (Adaptive Discovery System) merekomendasikan film dan serial yang sesuai dengan suasana hatimu. Cukup pilih mood, lalu temukan lima judul pilihan lengkap dengan alasannya.')}
+ if(location.hash==='#bukti')bkOut();if(!S.test){aspFix();watchTr()}}}
 route();
